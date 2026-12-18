@@ -146,7 +146,7 @@ function speechText(d,kind){
  const gloss=d.g.map(([c,m])=>m.replace(/\//g,', ').replace(/[()]/g,' ')).join('. ');
  if(kind==='read')return [reading];
  if(kind==='hun')return [gloss];
- return [reading,'한자별 훈과 음. '+gloss,'뜻풀이. '+(d.spoken||d.e)];
+ return [reading,''+gloss,'뜻풀이. '+(d.spoken||d.e)];
 }
 function speak(kind,automatic=false){
  if(!synth){stop();$('status').textContent='이 브라우저는 음성 합성을 지원하지 않습니다.';return}
